@@ -1,4 +1,5 @@
 import {
+  afterNextRender,
   computed,
   ElementRef,
   Signal,
@@ -51,23 +52,25 @@ export class ArdViewportObserverRef {
     private readonly update$: Observable<void>,
     config: ArdViewportObserverConfig,
   ) {
-    this.element =
-      element instanceof ElementRef ? element.nativeElement : element;
+    afterNextRender(() => {
+      (this.element as any) =
+        element instanceof ElementRef ? element.nativeElement : element;
 
-    setTimeout(() => {
-      this._updateViewportRelation();
-    }, 0);
+      setTimeout(() => {
+        this._updateViewportRelation();
+      }, 0);
 
-    this._throttleTime = config.throttleTime;
-    this._margins = new ViewportMargins(config.margin);
-    this.margins = {
-      top: this._margins.top.asReadonly(),
-      bottom: this._margins.bottom.asReadonly(),
-    };
+      (this._throttleTime as any) = config.throttleTime;
+      (this._margins as any) = new ViewportMargins(config.margin);
+      (this.margins as any) = {
+        top: this._margins.top.asReadonly(),
+        bottom: this._margins.bottom.asReadonly(),
+      };
 
-    this._scrollSubscription = this.update$
-      .pipe(throttleSaveLast(this._throttleTime))
-      .subscribe(() => this._updateViewportRelation());
+      (this._scrollSubscription as any) = this.update$
+        .pipe(throttleSaveLast(this._throttleTime))
+        .subscribe(() => this._updateViewportRelation());
+    });
   }
   private readonly _throttleTime!: number;
   private readonly _margins!: TopBottom<WritableSignal<number>>;
@@ -89,7 +92,7 @@ export class ArdViewportObserverRef {
       bottom: window.innerHeight - pos.bottom - this._margins.bottom(),
     };
   });
-  
+
   public readonly viewportRelation = computed<ViewportRelation | undefined>(
     () => this._getNewRelation(this._rawPosition()),
   );

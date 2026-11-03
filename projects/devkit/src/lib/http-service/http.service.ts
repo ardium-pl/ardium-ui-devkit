@@ -18,7 +18,7 @@ import { normalizePath } from './_utils';
 
 const FAULTY_URL_REGEX = /https?:\/\//;
 
-function getUrl(apiUrl: string, url: string | string[]): string {
+function getUrl(apiUrl: string, url: string | (string | number)[]): string {
   url = normalizePath(url);
   const finalUrl = apiUrl + url.replace(/^\//, '');
   if (FAULTY_URL_REGEX.test(url)) {
@@ -93,7 +93,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -117,7 +117,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -141,7 +141,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -165,7 +165,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -189,7 +189,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -213,7 +213,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -237,7 +237,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -262,7 +262,7 @@ export function createHttpService(
      */
     request<R, TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -286,7 +286,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -310,7 +310,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -334,7 +334,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -358,7 +358,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -382,7 +382,7 @@ export function createHttpService(
      */
     request<R, TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -406,7 +406,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -431,7 +431,7 @@ export function createHttpService(
      */
     request<R, TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -455,7 +455,7 @@ export function createHttpService(
      */
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       method: string,
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         body?: any;
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -471,7 +471,7 @@ export function createHttpService(
 
     request<TParams extends ObjectHttpParams = ObjectHttpParams>(
       methodOrReq: string | HttpRequest<any>,
-      url?: string | string[],
+      url?: string | (string | number)[],
       options?: RequestOptions<TParams>,
     ) {
       if (typeof methodOrReq === 'string') {
@@ -498,7 +498,7 @@ export function createHttpService(
      * @return An `Observable` of the response body as an `ArrayBuffer`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -520,7 +520,7 @@ export function createHttpService(
      * @return An `Observable` of the response body as a `Blob`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -542,7 +542,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body of type string.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -565,7 +565,7 @@ export function createHttpService(
      * with response body as an `ArrayBuffer`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -587,7 +587,7 @@ export function createHttpService(
      * @return An `Observable` of all the `HttpEvent`s for the request, with the response body as a `Blob`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -609,7 +609,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with the response body of type string.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -631,7 +631,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with response body of type `Object`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -653,7 +653,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with a response body in the requested type.
      */
     delete<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -683,7 +683,7 @@ export function createHttpService(
      * @return An `Observable` of the full `HttpResponse`, with the response body as an `ArrayBuffer`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -705,7 +705,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse`, with the response body of type `Blob`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -727,7 +727,7 @@ export function createHttpService(
      * @return An `Observable` of the full `HttpResponse`, with the response body of type string.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -749,7 +749,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse`, with the response body of type `Object`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -771,7 +771,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse`, with the response body of the requested type.
      */
     delete<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -793,7 +793,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body of type `Object`.
      */
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -815,7 +815,7 @@ export function createHttpService(
      * @return An `Observable` of the response body in the requested type.
      */
     delete<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -829,7 +829,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     delete<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: RequestOptions<TParams>,
     ) {
       const finalUrl = getUrl(apiUrl, url);
@@ -853,7 +853,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an `ArrayBuffer`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -875,7 +875,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as a `Blob`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -897,7 +897,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body of type string.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -920,7 +920,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -943,7 +943,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -966,7 +966,7 @@ export function createHttpService(
      * with the response body of type string.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -988,7 +988,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body of type `Object`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1010,7 +1010,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with a response body in the requested type.
      */
     get<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1033,7 +1033,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1056,7 +1056,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1079,7 +1079,7 @@ export function createHttpService(
      * with the response body of type string.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1102,7 +1102,7 @@ export function createHttpService(
      * with the response body of type `Object`.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1125,7 +1125,7 @@ export function createHttpService(
      * with a response body in the requested type.
      */
     get<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1147,7 +1147,7 @@ export function createHttpService(
      * @return An `Observable` of the response body as a JavaScript object.
      */
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1169,7 +1169,7 @@ export function createHttpService(
      * @return An `Observable` of the response body in the requested type.
      */
     get<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1183,7 +1183,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     get<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: RequestOptions<TParams>,
     ) {
       const finalUrl = getUrl(apiUrl, url);
@@ -1207,7 +1207,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an `ArrayBuffer`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1229,7 +1229,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as a `Blob`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1251,7 +1251,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body of type string.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1274,7 +1274,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1297,7 +1297,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1320,7 +1320,7 @@ export function createHttpService(
      * with the response body of type string.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1343,7 +1343,7 @@ export function createHttpService(
      * with a response body of type `Object`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1366,7 +1366,7 @@ export function createHttpService(
      * with a response body in the requested type.
      */
     head<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1389,7 +1389,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1412,7 +1412,7 @@ export function createHttpService(
      * with the response body as a blob.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1435,7 +1435,7 @@ export function createHttpService(
      * with the response body of type string.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1458,7 +1458,7 @@ export function createHttpService(
      * with the response body of type `Object`.
      */
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1481,7 +1481,7 @@ export function createHttpService(
      * with a response body of the requested type.
      */
     head<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe?: 'body';
@@ -1495,7 +1495,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     head<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: RequestOptions<TParams>,
     ) {
       const finalUrl = getUrl(apiUrl, url);
@@ -1518,7 +1518,10 @@ export function createHttpService(
      *
      * @return An `Observable` of the response object, with response body as an object.
      */
-    jsonp(url: string | string[], callbackParam: string): Observable<Object>;
+    jsonp(
+      url: string | (string | number)[],
+      callbackParam: string,
+    ): Observable<Object>;
 
     /**
      * Constructs a `JSONP` request for the given URL and name of the callback parameter.
@@ -1532,11 +1535,11 @@ export function createHttpService(
      * @return An `Observable` of the response object, with response body in the requested type.
      */
     jsonp<TRes>(
-      url: string | string[],
+      url: string | (string | number)[],
       callbackParam: string,
     ): Observable<TRes>;
 
-    jsonp(url: string | string[], callbackParam: string) {
+    jsonp(url: string | (string | number)[], callbackParam: string) {
       url = getUrl(apiUrl, url);
       return http.jsonp(url, callbackParam) as any;
     }
@@ -1555,7 +1558,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an `ArrayBuffer`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1577,7 +1580,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as a `Blob`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1599,7 +1602,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body of type string.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1622,7 +1625,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1645,7 +1648,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1668,7 +1671,7 @@ export function createHttpService(
      * with the response body of type string.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1691,7 +1694,7 @@ export function createHttpService(
      * body of type `Object`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1714,7 +1717,7 @@ export function createHttpService(
      * with a response body in the requested type.
      */
     options<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'events';
@@ -1737,7 +1740,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1760,7 +1763,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1783,7 +1786,7 @@ export function createHttpService(
      * with the response body of type string.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1806,7 +1809,7 @@ export function createHttpService(
      * with the response body of type `Object`.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1829,7 +1832,7 @@ export function createHttpService(
      * with a response body in the requested type.
      */
     options<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         observe: 'response';
@@ -1851,7 +1854,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an object parsed from JSON.
      */
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1873,7 +1876,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse`, with a response body of the given type.
      */
     options<TRes, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
         context?: HttpContext;
@@ -1886,7 +1889,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     options<TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       options?: RequestOptions<TParams>,
     ) {
       const finalUrl = getUrl(apiUrl, url);
@@ -1912,7 +1915,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an `ArrayBuffer`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -1936,7 +1939,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as a `Blob`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -1960,7 +1963,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with a response body of type string.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -1985,7 +1988,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2009,7 +2012,7 @@ export function createHttpService(
      * @return An `Observable` of all the `HttpEvent`s for the request, with the response body as `Blob`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2034,7 +2037,7 @@ export function createHttpService(
      * response body of type string.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2059,7 +2062,7 @@ export function createHttpService(
      * with a response body of type `Object`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2088,7 +2091,7 @@ export function createHttpService(
       TBody = any,
       TParams extends ObjectHttpParams = ObjectHttpParams,
     >(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2113,7 +2116,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2138,7 +2141,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2163,7 +2166,7 @@ export function createHttpService(
      * with a response body of type string.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2188,7 +2191,7 @@ export function createHttpService(
      * with a response body in the requested type.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2217,7 +2220,7 @@ export function createHttpService(
       TBody = any,
       TParams extends ObjectHttpParams = ObjectHttpParams,
     >(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2241,7 +2244,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an object parsed from JSON.
      */
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2270,7 +2273,7 @@ export function createHttpService(
       TBody = any,
       TParams extends ObjectHttpParams = ObjectHttpParams,
     >(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2284,7 +2287,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     patch<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: RequestOptions<TParams>,
     ) {
@@ -2311,7 +2314,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an `ArrayBuffer`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2336,7 +2339,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as a `Blob`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2361,7 +2364,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with a response body of type string.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2386,7 +2389,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with the response body as an `ArrayBuffer`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2411,7 +2414,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with the response body as `Blob`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2436,7 +2439,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with a response body of type string.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2461,7 +2464,7 @@ export function createHttpService(
      * @return An `Observable` of all `HttpEvent`s for the request, with a response body of type `Object`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2490,7 +2493,7 @@ export function createHttpService(
       TBody = any,
       TParams extends ObjectHttpParams = ObjectHttpParams,
     >(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2515,7 +2518,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with the response body as an `ArrayBuffer`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2540,7 +2543,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with the response body as a `Blob`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2565,7 +2568,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with a response body of type string.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2590,7 +2593,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with a response body of type `Object`.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2619,7 +2622,7 @@ export function createHttpService(
       TBody = any,
       TParams extends ObjectHttpParams = ObjectHttpParams,
     >(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2644,7 +2647,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an object parsed from JSON.
      */
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2672,7 +2675,7 @@ export function createHttpService(
       TBody = any,
       TParams extends ObjectHttpParams = ObjectHttpParams,
     >(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2687,7 +2690,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     post<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: RequestOptions<TParams>,
     ) {
@@ -2714,7 +2717,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as an `ArrayBuffer`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2738,7 +2741,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with the response body as a `Blob`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2762,7 +2765,7 @@ export function createHttpService(
      * @return An `Observable` of the response, with a response body of type string.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2787,7 +2790,7 @@ export function createHttpService(
      * with the response body as an `ArrayBuffer`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2812,7 +2815,7 @@ export function createHttpService(
      * with the response body as a `Blob`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2837,7 +2840,7 @@ export function createHttpService(
      * with a response body of type string.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2862,7 +2865,7 @@ export function createHttpService(
      * with a response body of type `Object`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2886,7 +2889,7 @@ export function createHttpService(
      * with a response body in the requested type.
      */
     put<TRes, TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2910,7 +2913,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with the response body as an `ArrayBuffer`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2934,7 +2937,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with the response body as a `Blob`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2958,7 +2961,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with a response body of type string.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -2982,7 +2985,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with a response body of type `Object`.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -3006,7 +3009,7 @@ export function createHttpService(
      * @return An `Observable` of the `HttpResponse` for the request, with a response body in the requested type.
      */
     put<TRes, TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -3030,7 +3033,7 @@ export function createHttpService(
      * @return An `Observable` of the response as a JavaScript object.
      */
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -3054,7 +3057,7 @@ export function createHttpService(
      * @return An `Observable` of the requested type.
      */
     put<TRes, TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: {
         headers?: HttpHeaders | { [header: string]: string | string[] };
@@ -3068,7 +3071,7 @@ export function createHttpService(
     ): Observable<TRes>;
 
     put<TBody = any, TParams extends ObjectHttpParams = ObjectHttpParams>(
-      url: string | string[],
+      url: string | (string | number)[],
       body: TBody | null,
       options?: RequestOptions<TParams>,
     ) {
