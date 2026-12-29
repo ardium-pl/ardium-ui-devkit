@@ -4,7 +4,8 @@ export function normalizePath(input: string | number | (string | number)[]): str
     return input.replace(/\/\/+$/g, "/");
   }
   return input
-    .filter(Boolean)
+    // 0 is a valid segment, e.g. an ID
+    .filter((part) => part === 0 || Boolean(part))
     .map((part, index) => {
       part = part.toString().trim();
       if (index === 0) {

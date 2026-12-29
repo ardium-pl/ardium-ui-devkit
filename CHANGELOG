@@ -1,4 +1,11 @@
-## Unreleased
+## v8.4.5
+
+### Bugfixes
+
+- HTTP services created with `createHttpService` were dropping the number `0` from URL arrays, e.g. `['users', 0]`.
+- `queryParamSignal` was losing values when multiple signals were created or updated at the same time.
+
+## v8.4.4
 
 ### Changes
 

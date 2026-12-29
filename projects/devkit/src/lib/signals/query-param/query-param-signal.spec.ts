@@ -1,11 +1,14 @@
+import { Component } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import {
   DefaultUrlSerializer,
   Event,
   NavigationEnd,
+  provideRouter,
   Router,
   UrlTree,
 } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { Subject } from 'rxjs';
 import { queryParamSignal } from './query-param-signal';
 
@@ -141,4 +144,90 @@ describe('queryParamSignal', () => {
 
     expect(signal()).toBe('initial');
   }));
+});
+
+describe('queryParamSignal with the Angular router', () => {
+  @Component({ template: '' })
+  class TwoSignalsComponent {
+    readonly first = queryParamSignal<string>('red', 'first');
+    readonly second = queryParamSignal<string>('blue', 'second');
+  }
+  @Component({ template: '' })
+  class OtherComponent {}
+
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
+
+  async function setup(url: string) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'signals', component: TwoSignalsComponent },
+          { path: 'other', component: OtherComponent },
+        ]),
+      ],
+    });
+    const harness = await RouterTestingHarness.create();
+    const component = await harness.navigateByUrl(url, TwoSignalsComponent);
+    await settle();
+    return { harness, component, router: TestBed.inject(Router) };
+  }
+
+  it('should initialize multiple signals at the same time', async () => {
+    const { component, router } = await setup('/signals?unrelated=1');
+
+    expect(component.first()).toBe('red');
+    expect(component.second()).toBe('blue');
+    expect(router.parseUrl(router.url).queryParams).toEqual({
+      unrelated: '1',
+      first: 'red',
+      second: 'blue',
+    });
+  });
+
+  it('should prefer existing query params over the initial values', async () => {
+    const { component, router } = await setup('/signals?first=green');
+
+    expect(component.first()).toBe('green');
+    expect(component.second()).toBe('blue');
+    expect(router.url).toBe('/signals?first=green&second=blue');
+  });
+
+  it('should keep updates of multiple signals made at the same time', async () => {
+    const { harness, component, router } = await setup('/signals');
+
+    component.first.set('a');
+    component.second.set('b');
+    harness.detectChanges();
+    await settle();
+    expect(component.first()).toBe('a');
+    expect(component.second()).toBe('b');
+    expect(router.url).toBe('/signals?first=a&second=b');
+
+    component.first.clear();
+    component.second.set('c');
+    harness.detectChanges();
+    await settle();
+    expect(component.first()).toBeNull();
+    expect(component.second()).toBe('c');
+    expect(router.url).toBe('/signals?second=c');
+  });
+
+  it('should still react to external changes', async () => {
+    const { component, router } = await setup('/signals');
+
+    await router.navigateByUrl('/signals?first=x');
+    await settle();
+    expect(component.first()).toBe('x');
+    expect(component.second()).toBeNull();
+  });
+
+  it('should not add its params to other pages', async () => {
+    const { component, harness, router } = await setup('/signals');
+
+    component.first.set('a');
+    harness.detectChanges();
+    await router.navigateByUrl('/other');
+    await settle();
+    expect(router.url).toBe('/other');
+  });
 });

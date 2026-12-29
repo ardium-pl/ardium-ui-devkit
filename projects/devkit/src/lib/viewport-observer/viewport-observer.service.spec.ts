@@ -92,8 +92,8 @@ describe('ArdiumViewportObserverService', () => {
     it('should throw when the element does not exist', () => {
       const service = TestBed.inject(ArdiumViewportObserverService);
 
-      expect(() => service.observeById('missing')).toThrow(/DKT-NF0001/);
-      expect(() => service.observeByQuery('#missing')).toThrow(/DKT-NF0002/);
+      expect(() => service.observeById('missing')).toThrowError(/DKT-NF0001/);
+      expect(() => service.observeByQuery('#missing')).toThrowError(/DKT-NF0002/);
     });
   });
 

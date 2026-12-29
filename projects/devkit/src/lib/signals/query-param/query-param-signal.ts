@@ -229,6 +229,25 @@ function loadFromQueryParam<T>(
   return deserializeValue(storedValue, options);
 }
 
+interface PendingQueryParams {
+  readonly params: Map<string, string | null>;
+  lastNavigationId: number;
+}
+
+/**
+ * Query params which are being written to the URL. A new navigation cancels the one in progress, so every navigation has to include the params from the canceled ones.
+ */
+const pendingQueryParams = new WeakMap<Router, PendingQueryParams>();
+
+function getPendingQueryParams(router: Router): PendingQueryParams {
+  let pending = pendingQueryParams.get(router);
+  if (!pending) {
+    pending = { params: new Map(), lastNavigationId: 0 };
+    pendingQueryParams.set(router, pending);
+  }
+  return pending;
+}
+
 function updateQueryParam<T>(
   router: Router,
   options: QueryParamSignalOptions<T>,
@@ -241,20 +260,33 @@ function updateQueryParam<T>(
       ? null
       : String(urlTree.queryParams[options.paramName]);
 
-  if (currentParam === serializedValue) {
+  const pending = getPendingQueryParams(router);
+  const pendingParam = pending.params.get(options.paramName);
+
+  if (
+    currentParam === serializedValue &&
+    (pendingParam === undefined || pendingParam === serializedValue)
+  ) {
     return;
   }
 
-  const queryParams = {
-    ...urlTree.queryParams,
-    [options.paramName]: serializedValue,
-  };
+  pending.params.set(options.paramName, serializedValue);
+  const navigationId = ++pending.lastNavigationId;
 
-  router.navigate([], {
-    queryParams,
-    queryParamsHandling: 'merge',
-    replaceUrl: true,
-  });
+  router
+    .navigate([], {
+      queryParams: {
+        ...urlTree.queryParams,
+        ...Object.fromEntries(pending.params),
+      },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    })
+    .finally(() => {
+      if (navigationId === pending.lastNavigationId) {
+        pending.params.clear();
+      }
+    });
 }
 
 function serializeValue<T>(
