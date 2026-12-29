@@ -1,5 +1,4 @@
 import {
-  afterNextRender,
   computed,
   ElementRef,
   Signal,
@@ -51,26 +50,28 @@ export class ArdViewportObserverRef {
     element: HTMLElement | ElementRef<HTMLElement>,
     private readonly update$: Observable<void>,
     config: ArdViewportObserverConfig,
+    private readonly _isBrowser: boolean = true,
   ) {
-    afterNextRender(() => {
-      (this.element as any) =
-        element instanceof ElementRef ? element.nativeElement : element;
+    this.element =
+      element instanceof ElementRef ? element.nativeElement : element;
 
-      setTimeout(() => {
-        this._updateViewportRelation();
-      }, 0);
+    this._throttleTime = config.throttleTime;
+    this._margins = new ViewportMargins(config.margin);
+    this.margins = {
+      top: this._margins.top.asReadonly(),
+      bottom: this._margins.bottom.asReadonly(),
+    };
 
-      (this._throttleTime as any) = config.throttleTime;
-      (this._margins as any) = new ViewportMargins(config.margin);
-      (this.margins as any) = {
-        top: this._margins.top.asReadonly(),
-        bottom: this._margins.bottom.asReadonly(),
-      };
+    // there is no viewport to observe in non-browser environments
+    if (!this._isBrowser) return;
 
-      (this._scrollSubscription as any) = this.update$
-        .pipe(throttleSaveLast(this._throttleTime))
-        .subscribe(() => this._updateViewportRelation());
-    });
+    setTimeout(() => {
+      this._updateViewportRelation();
+    }, 0);
+
+    this._scrollSubscription = this.update$
+      .pipe(throttleSaveLast(this._throttleTime))
+      .subscribe(() => this._updateViewportRelation());
   }
   private readonly _throttleTime!: number;
   private readonly _margins!: TopBottom<WritableSignal<number>>;
@@ -78,7 +79,7 @@ export class ArdViewportObserverRef {
     readonly top: Signal<number>;
     readonly bottom: Signal<number>;
   };
-  private readonly _scrollSubscription!: Subscription;
+  private readonly _scrollSubscription?: Subscription;
 
   private readonly _rawPosition = signal<
     Readonly<TopBottom<number>> | undefined
@@ -105,6 +106,7 @@ export class ArdViewportObserverRef {
   );
 
   private _updateViewportRelation() {
+    if (!this._isBrowser) return;
     const rect = this.element.getBoundingClientRect();
     this._rawPosition.set({
       top: rect.top,
@@ -143,7 +145,7 @@ export class ArdViewportObserverRef {
   public destroy(): void {
     if (this.isDestroyed()) return;
     this._isDestroyed.set(true);
-    this._scrollSubscription.unsubscribe();
+    this._scrollSubscription?.unsubscribe();
   }
 
   public setMargin(topAndBottom: number): ArdViewportObserverRef;

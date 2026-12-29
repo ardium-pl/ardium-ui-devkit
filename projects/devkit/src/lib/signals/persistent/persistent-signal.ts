@@ -4,7 +4,6 @@ import {
   effect,
   inject,
   Injector,
-  runInInjectionContext,
   Signal,
   signal,
   WritableSignal,
@@ -231,26 +230,40 @@ function _assignPersistentSignalListeners<
     | WritablePersistentSignal<T>
     | WritablePersistentSignalNonNullable<T>,
 >(signal: S, options: PersistentSignalOptions<T>): void {
+  // must be resolved here, because `afterNextRender` callbacks do not run in an injection context
+  const injector = options.injector ?? inject(Injector);
+
+  // values written before the first render take precedence over the stored value
+  let wasWritten = false;
+  const { set, update } = signal as WritableSignal<T | null>;
+  const writableSignal = signal as WritableSignal<T | null>;
+  writableSignal.set = (value) => {
+    wasWritten = true;
+    set(value);
+  };
+  writableSignal.update = (updateFn) => {
+    wasWritten = true;
+    update(updateFn);
+  };
+
   afterNextRender(
     () => {
-      const storedValue = loadFromStorage<T>(options);
+      const storedValue = wasWritten ? null : loadFromStorage<T>(options);
 
       if (storedValue !== null) {
-        signal.set(storedValue);
+        writableSignal.set(storedValue);
       } else {
         updateStorage(options, signal());
       }
 
-      const injector = inject(Injector);
-
-      runInInjectionContext(injector, () => {
-        effect(() => {
-          const value = signal();
-          updateStorage(options, value);
-        });
-      });
+      effect(
+        () => {
+          updateStorage(options, signal());
+        },
+        { injector },
+      );
     },
-    { injector: options.injector },
+    { injector },
   );
 }
 
@@ -285,18 +298,21 @@ function updateStorage<T>(
   } else if (options.method === PersistentStorageMethod.Cookies) {
     let cookieString = `${getKey(options)}=${serializedValue !== null ? encodeURIComponent(serializedValue) : ''}`;
 
-    if (serializedValue !== null) {
-      cookieString += `; expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
-    } else if (options.expires) {
-      const expires =
-        options.expires instanceof Date
-          ? options.expires.toUTCString()
-          : options.expires;
-      cookieString += `; expires=${expires}`;
-    }
+    if (serializedValue === null) {
+      // expire the cookie immediately to remove it
+      cookieString += `; expires=Thu, 01 Jan 1970 00:00:01 GMT; max-age=0`;
+    } else {
+      if (options.expires) {
+        const expires =
+          options.expires instanceof Date
+            ? options.expires.toUTCString()
+            : options.expires;
+        cookieString += `; expires=${expires}`;
+      }
 
-    if (options.maxAge) {
-      cookieString += `; max-age=${options.maxAge}`;
+      if (options.maxAge) {
+        cookieString += `; max-age=${options.maxAge}`;
+      }
     }
 
     cookieString += `; path=${options.path ?? '/'}`;

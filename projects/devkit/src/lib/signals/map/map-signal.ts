@@ -155,11 +155,12 @@ export function mapSignal<K, V>(
     });
   };
 
-  internalSignal.set = (keyOrMap: Iterable<[K, V]> | K, value?: V) => {
-    if (Symbol.iterator in Object(keyOrMap)) {
-      _set(new Map(keyOrMap as Iterable<[K, V]>));
+  internalSignal.set = (...args: [Iterable<[K, V]>] | [K, V]) => {
+    // keys can be iterable too (e.g. strings), so only the argument count tells the overloads apart
+    if (args.length === 1) {
+      internalSignal.setMap(args[0]);
     } else {
-      internalSignal.setKey(keyOrMap as K, value!);
+      internalSignal.setKey(args[0], args[1]);
     }
   };
 

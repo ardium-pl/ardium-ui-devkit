@@ -1,7 +1,9 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ElementRef,
   Injectable,
   OnDestroy,
+  PLATFORM_ID,
   Renderer2,
   RendererFactory2,
   inject,
@@ -15,12 +17,17 @@ import { ARD_VIEWPORT_OBSERVER_DEFAULTS } from './viewport-observer.defaults';
 
 @Injectable({ providedIn: 'root' })
 export class ArdiumViewportObserverService implements OnDestroy {
-  private _lastWindowHeight = window.innerHeight;
+  private readonly _document = inject(DOCUMENT);
+  private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   constructor(rendererFactory: RendererFactory2) {
     this.renderer = rendererFactory.createRenderer(null, null);
 
-    this.setScrollHost(document);
+    if (!this._isBrowser) return;
 
+    this.setScrollHost(this._document);
+
+    this._lastWindowHeight = window.innerHeight;
     this._resizeCleanupFn = this.renderer.listen(window, 'resize', () => {
       window.innerHeight !== this._lastWindowHeight &&
         this._scrollOrResizeSubject.next();
@@ -36,11 +43,14 @@ export class ArdiumViewportObserverService implements OnDestroy {
 
   private readonly _registeredObservers: ArdViewportObserverRef[] = [];
 
-  private _scrollCleanupFn!: () => void;
-  private _resizeCleanupFn!: () => void;
+  private _lastWindowHeight?: number;
+  private _scrollCleanupFn?: () => void;
+  private _resizeCleanupFn?: () => void;
 
   public setScrollHost(element: HTMLElement | Document): void {
     this._cleanupObservers();
+    if (!this._isBrowser) return;
+
     this._scrollCleanupFn = this.renderer.listen(element, 'scroll', () =>
       this._scrollOrResizeSubject.next(),
     );
@@ -56,6 +66,7 @@ export class ArdiumViewportObserverService implements OnDestroy {
       element,
       this.scrollOrResize$,
       finalConfig,
+      this._isBrowser,
     );
     this._registeredObservers.push(vo);
     return vo;
@@ -65,7 +76,7 @@ export class ArdiumViewportObserverService implements OnDestroy {
     id: string,
     config?: Partial<ArdViewportObserverConfig>,
   ): ArdViewportObserverRef {
-    const element = document.getElementById(id);
+    const element = this._document.getElementById(id);
 
     if (!element) {
       throw new Error(
@@ -79,7 +90,7 @@ export class ArdiumViewportObserverService implements OnDestroy {
     query: string,
     config?: Partial<ArdViewportObserverConfig>,
   ): ArdViewportObserverRef {
-    const element = document.querySelector<HTMLElement>(query);
+    const element = this._document.querySelector<HTMLElement>(query);
 
     if (!element) {
       throw new Error(

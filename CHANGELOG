@@ -1,3 +1,21 @@
+## Unreleased
+
+### Changes
+
+- `persistentSignal` can now be used in non-browser environments (SSR and prerendering). The stored value is now loaded after the first render, so the signal holds its initial value until then, including in constructors and `ngOnInit`. A value written before the first render takes precedence over the stored value.
+- `FileSystemService` methods can now be safely called in non-browser environments. `isFileSystemAPISupported` and `saveAs` return `false`, and `requestFileUpload` returns `null`.
+- `ArdiumViewportObserverService` can now be used in non-browser environments. Elements are not measured there, so the observer's `position` and `viewportRelation` stay `undefined`.
+- `ardInfScroll` no longer accesses the window in non-browser environments.
+- `KeyboardService` now starts listening to keyboard events after the first render.
+- HTTP services created with `createHttpService` now accept numbers in URL arrays, e.g. `['users', 5]`.
+- `ardClickOutside` event type is now `MouseEvent | TouchEvent`.
+
+### Bugfixes
+
+- Fixed `persistentSignal` cookies expiring immediately when `maxAge` was not set, and `expires` being ignored.
+- Fixed `persistentSignal` leaving an empty cookie after being cleared when `maxAge` was set.
+- Fixed `mapSignal`'s `set(key, value)` throwing an error or replacing the whole map when the key was iterable, e.g. a string.
+
 ## v8.4.3
 
 - `coerceDateOnlyProperty` now supports `'yesterday'` and `'tomorrow'` strings.

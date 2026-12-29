@@ -88,6 +88,20 @@ describe('mapSignal', () => {
       expect(signal.get('e')).toBe(5);
       expect(signal.size()).toBe(4);
     });
+
+    it('should support iterable keys in set', () => {
+      const key = ['x', 'y'];
+      const arrayKeySignal = mapSignal<string[], number>();
+      arrayKeySignal.set(key, 1);
+      expect(arrayKeySignal.get(key)).toBe(1);
+      expect(arrayKeySignal.size()).toBe(1);
+    });
+
+    it('should support undefined as a value in set', () => {
+      const undefinedSignal = mapSignal<string, number | undefined>();
+      undefinedSignal.set('a', undefined);
+      expect(undefinedSignal.has('a')).toBe(true);
+    });
   });
 
   describe('delete', () => {
